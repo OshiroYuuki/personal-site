@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oshiro Yuuki (Noah Etterer) | Systems & Cryptography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enables dark mode toggling via a CSS class
+            theme: {
+                extend: {
+                    colors: {
+                        // Light Mode Palette
+                        'coral-sand': '#F9F6F0',
+                        'ryukyu-indigo': '#1D2B53',
+                        'bingata-red': '#E63946',
+                        'shikuwasa-green': '#6A8E7F',
+                        // Dark Mode Palette
+                        'deep-ryukyu': '#0B132B',
+                        'card-ryukyu': '#162244',
+                        'neon-bingata': '#FF5A5F',
+                        'neon-shikuwasa': '#A8E6CF',
+                        'coral-white': '#EDEDED',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles for smooth transition */
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        
+        /* Minsa Pattern Styling */
+        .minsa-pattern { display: flex; gap: 4px; opacity: 0.8; margin: 2rem 0; }
+        .minsa-pattern div { width: 8px; height: 8px; transition: background-color 0.3s ease; }
+        .minsa-spacer { width: 16px; }
+        
+        /* Light mode blocks */
+        .minsa-pattern div { background-color: #1D2B53; }
+        /* Dark mode blocks */
+        .dark .minsa-pattern div { background-color: #EDEDED; }
+    </style>
+</head>
+<body class="antialiased bg-coral-sand text-ryukyu-indigo dark:bg-deep-ryukyu dark:text-coral-white selection:bg-bingata-red selection:text-white dark:selection:bg-neon-bingata dark:selection:text-deep-ryukyu min-h-screen">
+
+    <div class="max-w-4xl mx-auto px-6 py-12 md:py-20 relative">
+        
+        <!-- Dark Mode Toggle Button -->
+        <button id="theme-toggle" class="absolute top-6 right-6 md:top-12 md:right-12 p-2 rounded-full bg-ryukyu-indigo/10 dark:bg-coral-white/10 hover:bg-ryukyu-indigo/20 dark:hover:bg-coral-white/20 transition-colors focus:outline-none" aria-label="Toggle Dark Mode">
+            <!-- Moon Icon (shows in light mode) -->
+            <svg id="theme-toggle-dark-icon" class="w-6 h-6 hidden dark:block text-coral-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            <!-- Sun Icon (shows in dark mode) -->
+            <svg id="theme-toggle-light-icon" class="w-6 h-6 block dark:hidden text-ryukyu-indigo" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+
+        <!-- Header Section -->
+        <header class="mb-16 mt-8 md:mt-0">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold leading-tight mb-4">
+                Oshiro Yuuki <span class="text-2xl text-ryukyu-indigo/60 dark:text-coral-white/60 font-sans font-normal">(Noah Etterer)</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-ryukyu-indigo/80 dark:text-coral-white/80 max-w-3xl leading-relaxed mb-6">
+                Systems Engineer bridging <span class="font-semibold text-bingata-red dark:text-neon-bingata transition-colors">Compiler Parallelization</span> and <span class="font-semibold text-shikuwasa-green dark:text-neon-shikuwasa transition-colors">Next-Generation Blockchain Privacy</span>.
+            </p>
+            
+            <!-- Custom Okinawan Minsa Divider (5 and 4 pattern) -->
+            <div class="minsa-pattern" aria-hidden="true">
+                <div></div><div></div><div></div><div></div><div></div>
+                <span class="minsa-spacer"></span>
+                <div></div><div></div><div></div><div></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="space-y-16">
+
+            <!-- Mission / About -->
+            <section>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-shikuwasa-green dark:text-neon-shikuwasa mb-4 transition-colors">Research & Vision</h2>
+                <div class="prose prose-lg text-ryukyu-indigo dark:text-coral-white/90 max-w-none space-y-4 font-serif font-light leading-relaxed transition-colors">
+                    <p>
+                        I am currently a student at Waseda University, heavily involved in the Electrical Engineering Laboratory. My foundational research revolves around low-power computation, C/Java systems architecture, and fine and coarse-grain parallelizing compilers. 
+                    </p>
+                    <p>
+                        Recently, I have directed this systems-level expertise toward the most critical bottleneck in decentralized finance (DeFi): privacy. I am fascinated by the potential of DeFi, but standardizing privacy for personal and financial data requires immense computational overhead. I spend my time researching <strong>Zero-Knowledge Proofs (ZKPs)</strong> and <strong>Trusted Execution Environments (TEEs)</strong>, exploring how compiler optimization and parallelization techniques can accelerate secure cryptographic protocols for real-world usability.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Projects Grid -->
+            <section>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-shikuwasa-green dark:text-neon-shikuwasa mb-6 transition-colors">Current Work & Engineering Background</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Crypto / ZKP -->
+                    <div class="border border-ryukyu-indigo/20 dark:border-coral-white/10 bg-white/40 dark:bg-card-ryukyu p-6 rounded-sm shadow-sm hover:shadow-md dark:hover:border-coral-white/30 transition-all">
+                        <h3 class="text-xl font-bold mb-2">Applied Cryptography & Privacy</h3>
+                        <p class="text-sm leading-relaxed mb-4 text-ryukyu-indigo/80 dark:text-coral-white/80">
+                            Investigating architectural bottlenecks in ZKP generation and TEE deployment. My goal is to build scalable, real-world solutions that protect user anonymity on-chain without compromising network performance or usability.
+                        </p>
+                        <div class="flex gap-2 text-xs font-semibold text-bingata-red dark:text-neon-bingata transition-colors">
+                            <span>#ZKPs</span> <span>#TEEs</span> <span>#DeFi</span>
+                        </div>
+                    </div>
+
+                    <!-- Compilers -->
+                    <div class="border border-ryukyu-indigo/20 dark:border-coral-white/10 bg-white/40 dark:bg-card-ryukyu p-6 rounded-sm shadow-sm hover:shadow-md dark:hover:border-coral-white/30 transition-all">
+                        <h3 class="text-xl font-bold mb-2">Parallelizing Compilers</h3>
+                        <p class="text-sm leading-relaxed mb-4 text-ryukyu-indigo/80 dark:text-coral-white/80">
+                            Extensive academic work at Waseda focused on fine-grain and coarse-grain parallelization and low-power hardware optimization. This systems background informs my approach to accelerating cryptographic primitives.
+                        </p>
+                        <div class="flex gap-2 text-xs font-semibold text-bingata-red dark:text-neon-bingata transition-colors">
+                            <span>#Compilers</span> <span>#C/Java</span> <span>#Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Aerospace -->
+                    <div class="border border-ryukyu-indigo/20 dark:border-coral-white/10 bg-white/40 dark:bg-card-ryukyu p-6 rounded-sm shadow-sm hover:shadow-md dark:hover:border-coral-white/30 transition-all">
+                        <h3 class="text-xl font-bold mb-2">Aerospace & Jet Propulsion</h3>
+                        <p class="text-sm leading-relaxed mb-4 text-ryukyu-indigo/80 dark:text-coral-white/80">
+                            Previous engineering experience designing jet propulsion systems. This discipline ingrained a rigorous, mathematics-first approach to solving complex physics and fluid dynamic challenges.
+                        </p>
+                        <div class="flex gap-2 text-xs font-semibold text-bingata-red dark:text-neon-bingata transition-colors">
+                            <span>#Aerospace</span> <span>#FluidDynamics</span>
+                        </div>
+                    </div>
+
+                    <!-- Startup / Drones -->
+                    <div class="border border-ryukyu-indigo/20 dark:border-coral-white/10 bg-white/40 dark:bg-card-ryukyu p-6 rounded-sm shadow-sm hover:shadow-md dark:hover:border-coral-white/30 transition-all">
+                        <h3 class="text-xl font-bold mb-2">Aquatic Drone Startup</h3>
+                        <p class="text-sm leading-relaxed mb-4 text-ryukyu-indigo/80 dark:text-coral-white/80">
+                            Serving as Lead Designer for an Okinawa-based hardware startup. We engineer autonomous aquatic drones from the ground up to monitor local marine environments and safely navigate the delicate Okinawan <em>bishi</em>.
+                        </p>
+                        <div class="flex gap-2 text-xs font-semibold text-bingata-red dark:text-neon-bingata transition-colors">
+                            <span>#Hardware</span> <span>#MarineTech</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-24 border-t border-ryukyu-indigo/20 dark:border-coral-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm transition-colors">
+            <p class="font-medium mb-4 md:mb-0 text-ryukyu-indigo dark:text-coral-white/90">
+                Oshiro Yuuki (Noah Etterer) &copy; 2026
+            </p>
+            <div class="flex items-center gap-4 text-ryukyu-indigo/70 dark:text-coral-white/70">
+                <a href="#" class="hover:text-bingata-red dark:hover:text-neon-bingata transition-colors">GitHub</a>
+                <a href="#" class="hover:text-bingata-red dark:hover:text-neon-bingata transition-colors">Research Blog</a>
+                <span class="flex items-center gap-2 italic">
+                    Proudly Okinawan <span class="text-bingata-red dark:text-neon-bingata text-lg">🌺</span>
+                </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Script to handle Dark Mode Toggle -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        // Check local storage for preference, otherwise check OS preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // toggle icons inside button
+            // document.getElementById('theme-toggle-dark-icon').classList.toggle('hidden');
+            // document.getElementById('theme-toggle-light-icon').classList.toggle('hidden');
+
+            // if set via local storage previously
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            // if NOT set via local storage previously
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
